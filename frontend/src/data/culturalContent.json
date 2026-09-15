@@ -1,0 +1,83 @@
+[
+  {
+    "id": "ner-1",
+    "name": "Assam Tea Leaf",
+    "nameHi": "असम चाय पत्ती",
+    "category": "nature",
+    "state": "Assam",
+    "emoji": "🍃",
+    "description": "World-renowned golden orthodox Assam tea gardens along the Brahmaputra."
+  },
+  {
+    "id": "ner-2",
+    "name": "Bihu Dhol Drum",
+    "nameHi": "बिहू ढोल",
+    "category": "music",
+    "state": "Assam",
+    "emoji": "🥁",
+    "description": "Traditional rhythmic drum played during the joyous Rongali Bihu festivities."
+  },
+  {
+    "id": "ner-3",
+    "name": "Great Hornbill",
+    "nameHi": "हॉर्नबिल पक्षी",
+    "category": "nature",
+    "state": "Nagaland",
+    "emoji": "🦚",
+    "description": "Majestic state bird of Nagaland, celebrated in the vibrant Hornbill Festival."
+  },
+  {
+    "id": "ner-4",
+    "name": "Eri Silk & Muga Handloom",
+    "nameHi": "मूगा व एरी रेशम",
+    "category": "craft",
+    "state": "Assam",
+    "emoji": "🧶",
+    "description": "Indigenous golden silk of Assam, hand-woven with love across generations."
+  },
+  {
+    "id": "ner-5",
+    "name": "Blue Vanda Orchid",
+    "nameHi": "नीला वांडा आर्किड",
+    "category": "nature",
+    "state": "Meghalaya",
+    "emoji": "🌸",
+    "description": "Rare, breathtaking orchid blooming across the misty hills of Meghalaya."
+  },
+  {
+    "id": "ner-6",
+    "name": "Bamboo Shoot Delicacy",
+    "nameHi": "बांस का कोपल (बैम्बू शूट)",
+    "category": "food",
+    "state": "Tripura & Mizoram",
+    "emoji": "🎋",
+    "description": "Nutritious and aromatic staple enjoyed throughout northeastern kitchens."
+  },
+  {
+    "id": "ner-7",
+    "name": "Red Panda",
+    "nameHi": "लाल पांडा",
+    "category": "nature",
+    "state": "Sikkim & Arunachal",
+    "emoji": "🦊",
+    "description": "Gentle, beloved arboreal creature of the Himalayan temperate forests."
+  },
+  {
+    "id": "ner-8",
+    "name": "Living Root Bridge",
+    "nameHi": "जीवंत जड़ पुल",
+    "category": "nature",
+    "state": "Meghalaya",
+    "emoji": "🌉",
+    "description": "Masterpiece of indigenous bio-engineering hand-guided by Khasi elders."
+  },
+  {
+    "id": "ner-9",
+    "name": "Manipuri Pena String Instrument",
+    "nameHi": "मणिपुरी पेना वाद्य",
+    "category": "music",
+    "state": "Manipur",
+    "emoji": "🎻",
+    "description": "Soulful single-stringed bowed lute central to Meitei traditional music."
+  }
+]

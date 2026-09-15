@@ -1,0 +1,16 @@
+{
+  "name": "smriti-platform",
+  "version": "1.0.0",
+  "description": "SMRITI - AI-Powered Cognitive Gaming & Memory Assistance Platform for Elderly Care in NER (SIH PS 26003)",
+  "scripts": {
+    "dev:frontend": "npm --prefix frontend run dev",
+    "dev:backend": "npm --prefix backend run dev",
+    "dev:ai": "cd ai-service && uvicorn app.main:app --reload --port 8000",
+    "build:frontend": "npm --prefix frontend run build",
+    "build:backend": "npm --prefix backend run build",
+    "test:backend": "npm --prefix backend test"
+  },
+  "keywords": ["dementia", "cognitive-health", "ai", "sih", "pwa", "ner"],
+  "author": "SMRITI Team",
+  "license": "MIT"
+}

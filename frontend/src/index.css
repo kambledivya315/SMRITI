@@ -1,0 +1,67 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-size: 16px;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+  }
+
+  /* Accessibility: Font Scaling Modes */
+  html.font-scale-normal {
+    font-size: 16px;
+  }
+
+  html.font-scale-large {
+    font-size: 18px; /* Elder-friendly baseline */
+  }
+
+  html.font-scale-extra-large {
+    font-size: 20px; /* High legibility */
+  }
+
+  /* Accessibility: High Contrast Mode */
+  html.high-contrast {
+    filter: contrast(125%);
+  }
+
+  html.high-contrast body {
+    background-color: #000000 !important;
+    color: #ffffff !important;
+  }
+
+  html.high-contrast .bg-white,
+  html.high-contrast .bg-slate-50,
+  html.high-contrast .bg-sky-50 {
+    background-color: #121212 !important;
+    border-color: #facc15 !important; /* High contrast yellow border */
+    color: #ffffff !important;
+  }
+
+  html.high-contrast h1,
+  html.high-contrast h2,
+  html.high-contrast h3,
+  html.high-contrast h4,
+  html.high-contrast p,
+  html.high-contrast span {
+    color: #ffffff !important;
+  }
+
+  /* Reduced Motion Support */
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* Touch targets for elderly convenience */
+button, a {
+  min-height: 44px;
+}

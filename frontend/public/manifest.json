@@ -1,0 +1,17 @@
+{
+  "name": "SMRITI - Cognitive Care Platform",
+  "short_name": "SMRITI",
+  "description": "AI-Powered Cognitive Gaming & Memory Assistance Platform for Elderly Users",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#0369a1",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "192x192 512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
