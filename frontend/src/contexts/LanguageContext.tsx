@@ -2,8 +2,15 @@ import React, { createContext, useContext, useState, useEffect } from 'react';
 import { SupportedLanguage } from '../types';
 import enTranslations from '../data/en.json';
 import hiTranslations from '../data/hi.json';
+import asTranslations from '../data/as.json';
 
 type TranslationDictionary = Record<string, string>;
+
+export const SUPPORTED_LANGUAGES: { code: SupportedLanguage; label: string; nativeName: string }[] = [
+  { code: 'en', label: 'English', nativeName: 'English' },
+  { code: 'hi', label: 'Hindi', nativeName: 'हिन्दी' },
+  { code: 'as', label: 'Assamese', nativeName: 'অসমীয়া' },
+];
 
 interface LanguageContextType {
   language: SupportedLanguage;
@@ -14,6 +21,7 @@ interface LanguageContextType {
 const dictionaries: Record<SupportedLanguage, TranslationDictionary> = {
   en: enTranslations,
   hi: hiTranslations,
+  as: asTranslations,
 };
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
@@ -22,7 +30,7 @@ export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ chil
   const [language, setLanguageState] = useState<SupportedLanguage>(() => {
     try {
       const saved = localStorage.getItem('smriti_language');
-      if (saved === 'en' || saved === 'hi') return saved;
+      if (saved === 'en' || saved === 'hi' || saved === 'as') return saved;
     } catch {}
     return 'en';
   });

@@ -25,7 +25,9 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({ isOpen
   useEffect(() => {
     if (isOpen) {
       setAssistantReply(
-        language === 'hi'
+        language === 'as'
+          ? 'নমস্কাৰ! মই আপোনাক কেনেকৈ সহায় কৰিব পাৰোঁ? আপুনি কব পাৰে: "স্মৃতি খেল আৰম্ভ কৰক", "মোৰ সোঁৱৰণি কোৱা", বা "মোৰ অগ্ৰগতি দেখুওৱা"।'
+          : language === 'hi'
           ? 'नमस्ते! मैं आपकी क्या सहायता कर सकता हूँ? आप कह सकते हैं: "स्मृति खेल शुरू करें", "मेरी दवाइयां बताएं", या "मेरी प्रगति दिखाएं"।'
           : 'Hello! How may I assist you today? You can say "Start memory game", "Read my reminders", or "Show my progress".'
       );
@@ -36,7 +38,13 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({ isOpen
 
   const handleStartListening = () => {
     setIsListening(true);
-    setSpokenText('Listening... (सुन रहे हैं...)');
+    setSpokenText(
+      language === 'as'
+        ? 'শুনি আছোঁ... (Listening...)'
+        : language === 'hi'
+        ? 'सुन रहे हैं... (Listening...)'
+        : 'Listening... (Speak naturally)'
+    );
 
     voiceService.listen(
       (transcript) => {
@@ -47,7 +55,13 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({ isOpen
       (error) => {
         setIsListening(false);
         setSpokenText('');
-        setAssistantReply(`Could not hear clearly. Please try again or type below.`);
+        setAssistantReply(
+          language === 'as'
+            ? 'স্পষ্টকৈ শুনি পোৱা নগ’ল। অনুগ্ৰহ কৰি পুনৰ চেষ্টা কৰক বা তলত লিখক।'
+            : language === 'hi'
+            ? 'स्पष्ट सुनाई नहीं दिया। कृपया पुनः प्रयास करें या नीचे टाइप करें।'
+            : 'Could not hear clearly. Please try again or type below.'
+        );
       },
       () => {
         setIsListening(false);
@@ -62,7 +76,7 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({ isOpen
   };
 
   const handleExecuteCommand = async (command: string) => {
-    const result = voiceService.processCommand(command);
+    const result = voiceService.processCommand(command, language);
     setAssistantReply(result.responseSpeech);
 
     setIsSpeaking(true);
@@ -73,11 +87,24 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({ isOpen
     if (result.action === 'read_reminders') {
       const reminders = await api.getReminders('patient-anita-101');
       const pendingList = reminders.filter(r => r.status === 'pending');
-      const text =
-        pendingList.length > 0
-          ? `You have ${pendingList.length} reminders pending: ` +
-            pendingList.map(r => `${r.title} at ${r.time}`).join(', ')
-          : 'All your reminders for today are completed. Well done!';
+      let text = '';
+      if (pendingList.length > 0) {
+        if (language === 'as') {
+          text = `আপোনাৰ ${pendingList.length} টা সোঁৱৰণি বাকী আছে: ` + pendingList.map(r => `${r.title} ${r.time} বজাত`).join(', ');
+        } else if (language === 'hi') {
+          text = `आपके ${pendingList.length} रिमाइंडर शेष हैं: ` + pendingList.map(r => `${r.title} ${r.time} बजे`).join(', ');
+        } else {
+          text = `You have ${pendingList.length} reminders pending: ` + pendingList.map(r => `${r.title} at ${r.time}`).join(', ');
+        }
+      } else {
+        if (language === 'as') {
+          text = 'আজিৰ সকলো সোঁৱৰণি সম্পন্ন হ’ল। অতি উত্তম!';
+        } else if (language === 'hi') {
+          text = 'आज के आपके सभी रिमाइंडर पूरे हो गए हैं। बहुत बढ़िया!';
+        } else {
+          text = 'All your reminders for today are completed. Well done!';
+        }
+      }
       setAssistantReply(text);
       setIsSpeaking(true);
       voiceService.speak(text, language, () => setIsSpeaking(false));
@@ -158,12 +185,16 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({ isOpen
             {isListening ? (
               <>
                 <MicOff className="w-7 h-7" />
-                <span>Stop Listening</span>
+                <span>
+                  {language === 'as' ? 'বন্ধ কৰক' : language === 'hi' ? 'रोकें' : 'Stop Listening'}
+                </span>
               </>
             ) : (
               <>
                 <Mic className="w-7 h-7" />
-                <span>Start Speaking</span>
+                <span>
+                  {language === 'as' ? 'মাত দিয়ক' : language === 'hi' ? 'बोलना शुरू करें' : 'Start Speaking'}
+                </span>
               </>
             )}
           </button>
@@ -172,15 +203,34 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({ isOpen
         {/* Quick Suggestion Pills */}
         <div className="w-full">
           <p className="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">
-            Suggested Quick Commands (त्वरित आदेश)
+            {language === 'as'
+              ? 'দ্ৰুত নিৰ্দেশনা (Suggested Commands)'
+              : language === 'hi'
+              ? 'त्वरित आदेश (Suggested Commands)'
+              : 'Suggested Quick Commands'}
           </p>
           <div className="flex flex-wrap gap-2 justify-center">
-            {[
-              'Start memory game',
-              'Read my reminders',
-              'Show my progress',
-              'Start attention game',
-            ].map((cmd) => (
+            {(language === 'as'
+              ? [
+                  'স্মৃতি খেল আৰম্ভ কৰক',
+                  'মোৰ সোঁৱৰণি কোৱা',
+                  'মোৰ অগ্ৰগতি দেখুওৱা',
+                  'মনোযোগ খেল',
+                ]
+              : language === 'hi'
+              ? [
+                  'स्मृति खेल शुरू करें',
+                  'मेरी दवाइयां बताओ',
+                  'मेरी प्रगति दिखाएं',
+                  'एकाग्रता खेल',
+                ]
+              : [
+                  'Start memory game',
+                  'Read my reminders',
+                  'Show my progress',
+                  'Start attention game',
+                ]
+            ).map((cmd) => (
               <button
                 key={cmd}
                 onClick={() => {
@@ -201,7 +251,13 @@ export const VoiceAssistantModal: React.FC<VoiceAssistantModalProps> = ({ isOpen
             type="text"
             value={manualInput}
             onChange={(e) => setManualInput(e.target.value)}
-            placeholder="Or type your command here..."
+            placeholder={
+              language === 'as'
+                ? 'অথবা ইয়াত টাইপ কৰক...'
+                : language === 'hi'
+                ? 'या यहाँ टाइप करें...'
+                : 'Or type your command here...'
+            }
             className="flex-1 px-4 py-3 rounded-xl border border-slate-300 focus:outline-hidden focus:ring-2 focus:ring-sky-500 text-slate-800 text-base"
           />
           <button

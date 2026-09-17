@@ -11,6 +11,7 @@ import {
   X,
   LogOut,
   ShieldAlert,
+  ChevronDown,
 } from 'lucide-react';
 import { useAuth } from '../../contexts/AuthContext';
 import { useLanguage } from '../../contexts/LanguageContext';
@@ -27,6 +28,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenVoice }) => {
   const { highContrast, toggleHighContrast } = useAccessibility();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [roleDropdownOpen, setRoleDropdownOpen] = useState(false);
+  const [langDropdownOpen, setLangDropdownOpen] = useState(false);
   const navigate = useNavigate();
 
   const handleRoleSelect = (role: UserRole) => {
@@ -41,11 +43,11 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenVoice }) => {
 
   const getRoleLabel = (role: UserRole) => {
     switch (role) {
-      case 'patient': return 'Anita Devi (Patient)';
-      case 'caregiver': return 'Rajesh Sharma (Caregiver)';
-      case 'healthcareWorker': return 'Dr. Priya Baruah (Healthcare)';
-      case 'admin': return 'NER Administrator';
-      default: return 'User';
+      case 'patient': return t('patient_role_label', 'Anita Devi (Patient, 68)');
+      case 'caregiver': return t('caregiver_role_label', 'Rajesh Sharma (Caregiver)');
+      case 'healthcareWorker': return t('healthcare_role_label', 'Dr. Priya Baruah (CHO)');
+      case 'admin': return t('admin_role_label', 'NER Administrator');
+      default: return t('user', 'User');
     }
   };
 
@@ -80,15 +82,51 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenVoice }) => {
               <span>{t('voice_assistant', 'Voice Assistant')}</span>
             </button>
 
-            {/* Language Switcher */}
-            <button
-              onClick={() => setLanguage(language === 'en' ? 'hi' : 'en')}
-              className="flex items-center space-x-1.5 px-3 py-2 text-slate-700 hover:bg-slate-100 rounded-xl border border-slate-200 font-medium transition-colors"
-              title="Toggle English / Hindi"
-            >
-              <Globe className="w-4 h-4 text-slate-500" />
-              <span className="font-bold">{language === 'en' ? 'हिन्दी' : 'EN'}</span>
-            </button>
+            {/* Language Switcher Dropdown */}
+            <div className="relative">
+              <button
+                onClick={() => setLangDropdownOpen(!langDropdownOpen)}
+                className="flex items-center space-x-1.5 px-3.5 py-2 text-slate-700 hover:bg-slate-100 rounded-xl border border-slate-200 font-bold transition-all shadow-2xs"
+                title="Select Language / ভাষা সলনি কৰক"
+                aria-haspopup="true"
+                aria-expanded={langDropdownOpen}
+              >
+                <Globe className="w-4 h-4 text-sky-600" />
+                <span className="text-sm">
+                  {language === 'as' ? 'অসমীয়া' : language === 'hi' ? 'हिन्दी' : 'English'}
+                </span>
+                <ChevronDown className="w-3.5 h-3.5 text-slate-400" />
+              </button>
+
+              {langDropdownOpen && (
+                <div className="absolute right-0 mt-2 w-44 bg-white rounded-2xl shadow-xl border border-slate-200 py-1.5 z-50 animate-in fade-in zoom-in-95 duration-150">
+                  <div className="px-3 py-1.5 text-2xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100">
+                    Language / ভাষা
+                  </div>
+                  {[
+                    { code: 'en' as const, label: 'English', native: 'English' },
+                    { code: 'hi' as const, label: 'हिन्दी', native: 'Hindi' },
+                    { code: 'as' as const, label: 'অসমীয়া', native: 'Assamese' },
+                  ].map((item) => (
+                    <button
+                      key={item.code}
+                      onClick={() => {
+                        setLanguage(item.code);
+                        setLangDropdownOpen(false);
+                      }}
+                      className={`w-full text-left px-3.5 py-2 text-sm flex items-center justify-between transition-colors ${
+                        language === item.code
+                          ? 'bg-sky-50 text-sky-900 font-black'
+                          : 'text-slate-700 hover:bg-slate-50 font-medium'
+                      }`}
+                    >
+                      <span className="text-base">{item.label}</span>
+                      <span className="text-xs text-slate-400 font-normal">{item.native}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </div>
 
             {/* High Contrast Mode Toggle */}
             <button
@@ -119,35 +157,35 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenVoice }) => {
               {roleDropdownOpen && (
                 <div className="absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-xl border border-slate-200 py-2 z-50 animate-in fade-in zoom-in-95 duration-150">
                   <div className="px-4 py-2 text-xs font-bold text-slate-400 uppercase tracking-wider border-b border-slate-100">
-                    Switch Active Demo Role
+                    {t('switch_demo_role', 'Switch Active Demo Role')}
                   </div>
                   <button
                     onClick={() => handleRoleSelect('patient')}
                     className="w-full text-left px-4 py-2.5 text-sm hover:bg-sky-50 flex items-center space-x-2 text-slate-800 font-medium"
                   >
                     <span>👵</span>
-                    <span>Anita Devi (Patient, 68)</span>
+                    <span>{t('patient_role_label', 'Anita Devi (Patient, 68)')}</span>
                   </button>
                   <button
                     onClick={() => handleRoleSelect('caregiver')}
                     className="w-full text-left px-4 py-2.5 text-sm hover:bg-sky-50 flex items-center space-x-2 text-slate-800 font-medium"
                   >
                     <span>👨‍👦</span>
-                    <span>Rajesh Sharma (Caregiver)</span>
+                    <span>{t('caregiver_role_label', 'Rajesh Sharma (Caregiver)')}</span>
                   </button>
                   <button
                     onClick={() => handleRoleSelect('healthcareWorker')}
                     className="w-full text-left px-4 py-2.5 text-sm hover:bg-sky-50 flex items-center space-x-2 text-slate-800 font-medium"
                   >
                     <span>🩺</span>
-                    <span>Dr. Priya Baruah (CHO)</span>
+                    <span>{t('healthcare_role_label', 'Dr. Priya Baruah (CHO)')}</span>
                   </button>
                   <button
                     onClick={() => handleRoleSelect('admin')}
                     className="w-full text-left px-4 py-2.5 text-sm hover:bg-sky-50 flex items-center space-x-2 text-slate-800 font-medium"
                   >
                     <span>🛡️</span>
-                    <span>NER Administrator</span>
+                    <span>{t('admin_role_label', 'NER Administrator')}</span>
                   </button>
                 </div>
               )}
@@ -166,7 +204,7 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenVoice }) => {
               }
               className="px-5 py-2.5 bg-sky-700 hover:bg-sky-800 text-white rounded-xl font-bold shadow-md hover:shadow-lg transition-all"
             >
-              Dashboard
+              {t('dashboard', 'Dashboard')}
             </Link>
           </div>
 
@@ -194,47 +232,85 @@ export const Navbar: React.FC<NavbarProps> = ({ onOpenVoice }) => {
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-slate-200 bg-white px-4 pt-4 pb-6 space-y-4">
           <div className="flex items-center justify-between">
-            <span className="text-sm font-bold text-slate-500">Active Role:</span>
+            <span className="text-sm font-bold text-slate-500">{t('active_role', 'Active Role')}:</span>
             <span className="text-sm font-extrabold text-sky-700">{getRoleLabel(currentRole)}</span>
           </div>
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={() => handleRoleSelect('patient')}
-              className="p-3 text-sm font-semibold bg-slate-100 rounded-xl text-slate-800 text-left"
+              className="p-3 text-sm font-semibold bg-slate-100 rounded-xl text-slate-800 text-left hover:bg-sky-50"
             >
-              👵 Anita Devi (Patient)
+              👵 {t('patient_role_label', 'Anita Devi (Patient, 68)')}
             </button>
             <button
               onClick={() => handleRoleSelect('caregiver')}
-              className="p-3 text-sm font-semibold bg-slate-100 rounded-xl text-slate-800 text-left"
+              className="p-3 text-sm font-semibold bg-slate-100 rounded-xl text-slate-800 text-left hover:bg-sky-50"
             >
-              👨‍👦 Rajesh (Caregiver)
+              👨‍👦 {t('caregiver_role_label', 'Rajesh Sharma (Caregiver)')}
             </button>
             <button
               onClick={() => handleRoleSelect('healthcareWorker')}
-              className="p-3 text-sm font-semibold bg-slate-100 rounded-xl text-slate-800 text-left"
+              className="p-3 text-sm font-semibold bg-slate-100 rounded-xl text-slate-800 text-left hover:bg-sky-50"
             >
-              🩺 Dr. Baruah (CHO)
+              🩺 {t('healthcare_role_label', 'Dr. Priya Baruah (CHO)')}
             </button>
             <button
               onClick={() => handleRoleSelect('admin')}
-              className="p-3 text-sm font-semibold bg-slate-100 rounded-xl text-slate-800 text-left"
+              className="p-3 text-sm font-semibold bg-slate-100 rounded-xl text-slate-800 text-left hover:bg-sky-50"
             >
-              🛡️ Administrator
+              🛡️ {t('admin_role_label', 'NER Administrator')}
             </button>
           </div>
-          <div className="flex justify-between pt-2 border-t border-slate-100">
-            <button
-              onClick={() => setLanguage(language === 'en' ? 'hi' : 'en')}
-              className="px-4 py-2 bg-slate-100 rounded-xl font-bold text-slate-800"
-            >
-              Language: {language === 'en' ? 'हिन्दी' : 'English'}
-            </button>
+
+          <div className="space-y-2 pt-2 border-t border-slate-100">
+            <span className="text-xs font-bold text-slate-500 uppercase tracking-wider block">
+              {t('language_label', 'Language')}:
+            </span>
+            <div className="grid grid-cols-3 gap-2">
+              <button
+                onClick={() => setLanguage('en')}
+                className={`py-2 px-2 text-xs font-bold rounded-xl border text-center transition-colors ${
+                  language === 'en'
+                    ? 'bg-sky-700 text-white border-sky-700 shadow-xs'
+                    : 'bg-slate-100 text-slate-700 border-slate-200'
+                }`}
+              >
+                English
+              </button>
+              <button
+                onClick={() => setLanguage('hi')}
+                className={`py-2 px-2 text-xs font-bold rounded-xl border text-center transition-colors ${
+                  language === 'hi'
+                    ? 'bg-sky-700 text-white border-sky-700 shadow-xs'
+                    : 'bg-slate-100 text-slate-700 border-slate-200'
+                }`}
+              >
+                हिन्दी
+              </button>
+              <button
+                onClick={() => setLanguage('as')}
+                className={`py-2 px-2 text-xs font-bold rounded-xl border text-center transition-colors ${
+                  language === 'as'
+                    ? 'bg-sky-700 text-white border-sky-700 shadow-xs'
+                    : 'bg-slate-100 text-slate-700 border-slate-200'
+                }`}
+              >
+                অসমীয়া
+              </button>
+            </div>
+          </div>
+
+          <div className="flex justify-between items-center pt-2 border-t border-slate-100">
+            <span className="text-sm font-bold text-slate-600">
+              {t('high_contrast_label', 'High Contrast Mode')}:
+            </span>
             <button
               onClick={toggleHighContrast}
-              className="px-4 py-2 bg-slate-100 rounded-xl font-bold text-slate-800"
+              className={`px-4 py-2 rounded-xl font-bold text-sm ${
+                highContrast ? 'bg-amber-600 text-white' : 'bg-slate-100 text-slate-800'
+              }`}
             >
-              Contrast: {highContrast ? 'ON' : 'OFF'}
+              {highContrast ? 'ON' : 'OFF'}
             </button>
           </div>
         </div>

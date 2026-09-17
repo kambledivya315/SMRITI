@@ -38,20 +38,21 @@ export const LandingPage: React.FC<{ onOpenVoice: () => void }> = ({ onOpenVoice
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-8 relative z-10">
           <div className="inline-flex items-center space-x-2 px-4 py-2 bg-sky-100/90 text-sky-800 rounded-full text-sm font-extrabold shadow-xs tracking-wide">
             <Sparkles className="w-4 h-4 text-sky-600" />
-            <span>SIH 2024 • Problem Statement 26003 (MDoNER)</span>
+            <span>{t('sih_badge', 'SIH 2024 • Problem Statement 26003 (MDoNER)')}</span>
           </div>
 
           <h1 className="text-4xl sm:text-5xl md:text-6xl lg:text-7xl font-black tracking-tight text-slate-900 max-w-5xl mx-auto leading-tight">
-            An Intelligent Companion for{' '}
+            {t('hero_title_1', 'An Intelligent Companion for')}{' '}
             <span className="bg-gradient-to-r from-sky-700 via-teal-600 to-sky-800 bg-clip-text text-transparent">
-              Cognitive Well-Being
+              {t('hero_title_highlight', 'Cognitive Well-Being')}
             </span>
           </h1>
 
           <p className="text-lg sm:text-xl md:text-2xl text-slate-600 max-w-3xl mx-auto leading-relaxed font-normal">
-            SMRITI (स्मृति) combines personalized cognitive games, daily memory assistance, voice
-            interaction, and caregiver monitoring to support elderly users—even in remote, low-connectivity
-            environments of the North Eastern Region.
+            {t(
+              'hero_description',
+              'SMRITI (স্মৃতি) combines personalized cognitive games, daily memory assistance, voice interaction, and caregiver monitoring to support elderly users—even in remote, low-connectivity environments of the North Eastern Region.'
+            )}
           </p>
 
           {/* Call to Actions */}
@@ -63,7 +64,7 @@ export const LandingPage: React.FC<{ onOpenVoice: () => void }> = ({ onOpenVoice
               icon={<PlayCircle className="w-6 h-6" />}
               className="text-xl shadow-lg hover:shadow-xl"
             >
-              Try Live Demo (Anita Devi, 68)
+              {t('hero_demo_patient', 'Try Live Demo (Anita Devi, 68)')}
             </Button>
             <Button
               size="elderly"
@@ -72,7 +73,7 @@ export const LandingPage: React.FC<{ onOpenVoice: () => void }> = ({ onOpenVoice
               icon={<Users className="w-6 h-6" />}
               className="text-xl"
             >
-              Caregiver Portal
+              {t('hero_caregiver_portal', 'Caregiver Portal')}
             </Button>
             <Button
               size="elderly"
@@ -80,7 +81,7 @@ export const LandingPage: React.FC<{ onOpenVoice: () => void }> = ({ onOpenVoice
               onClick={onOpenVoice}
               icon={<Mic className="w-6 h-6 text-teal-700" />}
             >
-              Voice Assistant
+              {t('hero_voice_btn', 'Voice Assistant')}
             </Button>
           </div>
 
@@ -88,19 +89,19 @@ export const LandingPage: React.FC<{ onOpenVoice: () => void }> = ({ onOpenVoice
           <div className="pt-6 flex flex-wrap items-center justify-center gap-6 text-sm text-slate-500 font-medium">
             <span className="flex items-center space-x-1.5">
               <CheckCircle className="w-4 h-4 text-emerald-600" />
-              <span>Offline-First PWA Sync</span>
+              <span>{t('stat_offline_pwa', 'Offline-First PWA Sync')}</span>
             </span>
             <span className="flex items-center space-x-1.5">
               <CheckCircle className="w-4 h-4 text-emerald-600" />
-              <span>Scikit-learn Adaptive AI</span>
+              <span>{t('stat_scikit_ai', 'Scikit-learn Adaptive AI')}</span>
             </span>
             <span className="flex items-center space-x-1.5">
               <CheckCircle className="w-4 h-4 text-emerald-600" />
-              <span>North Eastern Cultural Content</span>
+              <span>{t('stat_cultural_content', 'North Eastern Cultural Content')}</span>
             </span>
             <span className="flex items-center space-x-1.5">
               <CheckCircle className="w-4 h-4 text-emerald-600" />
-              <span>Non-Diagnostic Supportive Care</span>
+              <span>{t('stat_non_diagnostic', 'Non-Diagnostic Supportive Care')}</span>
             </span>
           </div>
         </div>
@@ -112,30 +113,38 @@ export const LandingPage: React.FC<{ onOpenVoice: () => void }> = ({ onOpenVoice
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
             <div className="space-y-6">
               <div className="inline-flex items-center space-x-2 text-rose-600 font-bold text-sm tracking-wider uppercase">
-                <span>The Challenge in North East India</span>
+                <span>{t('problem_badge', 'The Challenge in North East India')}</span>
               </div>
               <h2 className="text-3xl sm:text-4xl font-black text-slate-900 leading-snug">
-                Geographic Isolation & Limited Early Cognitive Monitoring
+                {t('problem_title', 'Geographic Isolation & Limited Early Cognitive Monitoring')}
               </h2>
               <p className="text-lg text-slate-600 leading-relaxed">
-                Elderly populations in remote hilly terrains across Assam, Meghalaya, Nagaland, and
-                neighbouring states frequently experience age-related cognitive decline with delayed
-                intervention. Sporadic internet connectivity, language barriers, and lack of specialized
-                geriatric counselors exacerbate isolation.
+                {t(
+                  'problem_desc',
+                  'Elderly populations in remote hilly terrains across Assam, Meghalaya, Nagaland, and neighbouring states frequently experience age-related cognitive decline with delayed intervention. Sporadic internet connectivity, language barriers, and lack of specialized geriatric counselors exacerbate isolation.'
+                )}
               </p>
               <div className="space-y-3">
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start space-x-3">
                   <span className="text-2xl">⛰️</span>
                   <div>
-                    <h4 className="font-bold text-slate-900">Intermittent Himalayan Connectivity</h4>
-                    <p className="text-sm text-slate-500">Cloud-dependent systems fail when rural networks go offline.</p>
+                    <h4 className="font-bold text-slate-900">
+                      {t('problem_himalayan_title', 'Intermittent Himalayan Connectivity')}
+                    </h4>
+                    <p className="text-sm text-slate-500">
+                      {t('problem_himalayan_desc', 'Cloud-dependent systems fail when rural networks go offline.')}
+                    </p>
                   </div>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-50 border border-slate-200 flex items-start space-x-3">
                   <span className="text-2xl">🗣️</span>
                   <div>
-                    <h4 className="font-bold text-slate-900">Cognitive Fatigue & Alien UI</h4>
-                    <p className="text-sm text-slate-500">Elderly dementia patients get frustrated by complex smartphone apps.</p>
+                    <h4 className="font-bold text-slate-900">
+                      {t('problem_fatigue_title', 'Cognitive Fatigue & Alien UI')}
+                    </h4>
+                    <p className="text-sm text-slate-500">
+                      {t('problem_fatigue_desc', 'Elderly dementia patients get frustrated by complex smartphone apps.')}
+                    </p>
                   </div>
                 </div>
               </div>
@@ -144,23 +153,29 @@ export const LandingPage: React.FC<{ onOpenVoice: () => void }> = ({ onOpenVoice
             {/* Visual Problem Card */}
             <div className="bg-gradient-to-tr from-sky-900 to-slate-900 rounded-3xl p-8 text-white shadow-xl space-y-6">
               <span className="text-xs uppercase font-bold tracking-widest text-teal-300">
-                MDoNER Priority Focus
+                {t('mdoner_focus', 'MDoNER Priority Focus')}
               </span>
               <h3 className="text-2xl sm:text-3xl font-bold leading-snug">
-                Accessible, Culturally Rooted, and Non-Intimidating Support
+                {t('mdoner_title', 'Accessible, Culturally Rooted, and Non-Intimidating Support')}
               </h3>
               <p className="text-slate-300 leading-relaxed">
-                SIH Problem Statement 26003 calls for a compassionate platform that feels like an everyday
-                family companion rather than a clinical medical scanner.
+                {t(
+                  'mdoner_desc',
+                  'SIH Problem Statement 26003 calls for a compassionate platform that feels like an everyday family companion rather than a clinical medical scanner.'
+                )}
               </p>
               <div className="grid grid-cols-2 gap-4 pt-4 border-t border-slate-800">
                 <div>
                   <div className="text-3xl font-black text-teal-400">100%</div>
-                  <div className="text-xs text-slate-300 font-medium mt-1">Playable Offline</div>
+                  <div className="text-xs text-slate-300 font-medium mt-1">
+                    {t('stat_offline_playable', 'Playable Offline')}
+                  </div>
                 </div>
                 <div>
-                  <div className="text-3xl font-black text-sky-400">8 States</div>
-                  <div className="text-xs text-slate-300 font-medium mt-1">NER Cultural Adaptation</div>
+                  <div className="text-3xl font-black text-sky-400">{t('stat_8_states', '8 States')}</div>
+                  <div className="text-xs text-slate-300 font-medium mt-1">
+                    {t('stat_ner_states', 'NER Cultural Adaptation')}
+                  </div>
                 </div>
               </div>
             </div>

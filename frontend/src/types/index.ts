@@ -1,6 +1,6 @@
 export type UserRole = 'patient' | 'caregiver' | 'healthcareWorker' | 'admin';
 
-export type SupportedLanguage = 'en' | 'hi';
+export type SupportedLanguage = 'en' | 'hi' | 'as';
 
 export interface UserProfile {
   id: string;
@@ -111,6 +111,7 @@ export interface CulturalItem {
   id: string;
   name: string;
   nameHi: string;
+  nameAs?: string;
   category: 'nature' | 'food' | 'music' | 'craft' | 'festival';
   state: string; // e.g., Assam, Nagaland, Meghalaya
   emoji: string;

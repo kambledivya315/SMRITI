@@ -1,7 +1,8 @@
 import React from 'react';
+import { twMerge } from 'tailwind-merge';
 
 export interface ButtonProps extends React.ButtonHTMLAttributes<HTMLButtonElement> {
-  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'success';
+  variant?: 'primary' | 'secondary' | 'outline' | 'ghost' | 'danger' | 'success' | 'white';
   size?: 'md' | 'lg' | 'elderly';
   icon?: React.ReactNode;
   isLoading?: boolean;
@@ -39,11 +40,13 @@ export const Button: React.FC<ButtonProps> = ({
       'bg-rose-600 hover:bg-rose-700 text-white focus:ring-rose-200 shadow-sm',
     success:
       'bg-emerald-600 hover:bg-emerald-700 text-white focus:ring-emerald-200 shadow-sm',
+    white:
+      'bg-white text-sky-900 hover:bg-sky-50 focus:ring-sky-200 shadow-md hover:shadow-lg',
   };
 
   return (
     <button
-      className={`${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`}
+      className={twMerge(baseStyles, sizeStyles[size], variantStyles[variant], className)}
       disabled={disabled || isLoading}
       {...props}
     >
